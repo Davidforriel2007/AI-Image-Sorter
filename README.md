@@ -30,9 +30,7 @@ The Eisenhower Matrix organizes project priorities into four categories: **DO** 
 
 **Matrix image placeholder:** I will add my completed Eisenhower Matrix as `docs/eisenhower-matrix.png`.
 
-<!-- Once the image has been saved in docs/, remove the comment markers around the following line:
 ![AI Image Sorter Eisenhower Matrix](docs/eisenhower-matrix.png)
--->
 
 ## Tech Stack
 
