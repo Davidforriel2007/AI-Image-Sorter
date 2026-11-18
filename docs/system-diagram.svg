@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 250" role="img" aria-labelledby="title desc">
   <title id="title">AI Image Sorter workflow</title>
-  <desc id="desc">The desktop interface or command line passes an input folder to Java scanning, which sends image paths to Python CLIP classification. Java copies the originals into category folders and reports the results.</desc>
+  <desc id="desc">The browser interface, Swing desktop app, or command line passes images to Java scanning, which sends paths to Python CLIP classification. Java copies images into category folders, and the interface displays the results.</desc>
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker></defs>
   <rect width="1020" height="250" rx="16" fill="#f8fafc"/>
   <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#0f172a">
-    <rect x="25" y="75" width="155" height="88" rx="10" fill="#dbeafe" stroke="#60a5fa"/><text x="102" y="111">Swing UI or</text><text x="102" y="136">command line</text>
+    <rect x="25" y="75" width="155" height="88" rx="10" fill="#dbeafe" stroke="#60a5fa"/><text x="102" y="111">Browser, Swing</text><text x="102" y="136">or command line</text>
     <rect x="225" y="75" width="155" height="88" rx="10" fill="#dcfce7" stroke="#4ade80"/><text x="302" y="111">Java scans</text><text x="302" y="136">image folder</text>
     <rect x="425" y="75" width="170" height="88" rx="10" fill="#fef3c7" stroke="#fbbf24"/><text x="510" y="111">Python CLIP</text><text x="510" y="136">classifies images</text>
     <rect x="640" y="75" width="165" height="88" rx="10" fill="#dcfce7" stroke="#4ade80"/><text x="722" y="111">Java copies to</text><text x="722" y="136">category folders</text>
-    <rect x="850" y="75" width="145" height="88" rx="10" fill="#dbeafe" stroke="#60a5fa"/><text x="922" y="111">Show result</text><text x="922" y="136">and output path</text>
+    <rect x="850" y="75" width="145" height="88" rx="10" fill="#dbeafe" stroke="#60a5fa"/><text x="922" y="111">Gallery, ZIP</text><text x="922" y="136">or output path</text>
   </g>
   <g stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"><path d="M180 119 H220"/><path d="M380 119 H420"/><path d="M595 119 H635"/><path d="M805 119 H845"/></g>
   <text x="510" y="210" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#475569">Original images remain in the input folder</text>
