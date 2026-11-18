@@ -10,8 +10,9 @@ public class FakeClassifier {
                 : "animals";
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
-            while (reader.readLine() != null) {
-                System.out.println(category);
+            String path;
+            while ((path = reader.readLine()) != null) {
+                System.out.println(path.endsWith("bad.jpg") ? "unclassified" : category);
             }
         }
     }

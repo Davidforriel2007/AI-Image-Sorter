@@ -16,25 +16,25 @@ public final class ImageSorter {
     private static final Set<String> EXTENSIONS = Set.of("jpg", "jpeg", "png");
     private static final Set<String> CATEGORIES = Set.of(
             "animals", "food", "people", "nature", "vehicles", "buildings",
-            "screenshots", "documents", "objects", "unclassified");
+            "screenshots", "documents", "objects");
 
     public static final class Result {
         public final int found;
         public final int copied;
-        public final int unclassified;
+        public final int skipped;
         public final Path output;
 
-        Result(int found, int copied, int unclassified, Path output) {
+        Result(int found, int copied, int skipped, Path output) {
             this.found = found;
             this.copied = copied;
-            this.unclassified = unclassified;
+            this.skipped = skipped;
             this.output = output;
         }
 
         @Override
         public String toString() {
             return "Found " + found + " images; copied " + copied + " to " + output
-                    + "; unclassified " + unclassified + ".";
+                    + "; skipped " + skipped + " because classification failed.";
         }
     }
 
@@ -119,18 +119,19 @@ public final class ImageSorter {
                 throw new IOException("Classifier returned an unknown category: " + category);
             }
         }
-        int unclassified = 0;
+        int skipped = 0;
         for (int i = 0; i < images.size(); i++) {
             String category = categories.get(i);
             if (category.equals("unclassified")) {
-                unclassified++;
+                skipped++;
+                continue;
             }
             Path folder = output.resolve(category);
             Files.createDirectories(folder);
             Path target = availableName(folder, images.get(i).getFileName().toString());
             Files.copy(images.get(i), target, StandardCopyOption.COPY_ATTRIBUTES);
         }
-        return new Result(images.size(), images.size(), unclassified, output);
+        return new Result(images.size(), images.size() - skipped, skipped, output);
     }
 
     private static boolean isSupported(Path path) {

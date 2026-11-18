@@ -28,6 +28,16 @@ public class SorterSmokeTest {
                 java, classifier, List.of("cats", "dogs"));
         check(custom.copied == 1, "custom category count");
         check(Files.exists(root.resolve("custom-output/cats/cat.jpg")), "custom category copy");
+        Path mixedInput = Files.createDirectory(root.resolve("mixed-input"));
+        Files.writeString(mixedInput.resolve("good.jpg"), "good");
+        Files.writeString(mixedInput.resolve("bad.jpg"), "bad");
+        Path mixedOutput = root.resolve("mixed-output");
+        ImageSorter.Result mixed = ImageSorter.sort(mixedInput, mixedOutput, java, classifier);
+        check(mixed.found == 2 && mixed.copied == 1 && mixed.skipped == 1,
+                "failed classification is skipped");
+        check(Files.exists(mixedOutput.resolve("animals/good.jpg")), "classified image copied");
+        check(Files.notExists(mixedOutput.resolve("unclassified")), "no unclassified folder");
+        check(Files.exists(mixedInput.resolve("bad.jpg")), "skipped original retained");
         try {
             ImageSorter.sort(input, root.resolve("invalid-output"), java, classifier,
                     List.of("../escape"));

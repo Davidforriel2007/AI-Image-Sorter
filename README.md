@@ -8,7 +8,7 @@ Finding a particular photo or screenshot in a large, mixed folder takes time. AI
 
 ## How It Works
 
-Choose a folder in the Swing app or pass folders on the command line. Java scans it recursively for `.jpg`, `.jpeg`, and `.png` files. A Python script loads the pretrained CLIP model and assigns each image one of nine broad categories. Java copies the files into category folders and reports the total. Unreadable images go into `unclassified`. Repeated filenames receive numbered suffixes. The default desktop output is a sibling folder named `<input>-sorted`.
+Choose a folder in the Swing app or pass folders on the command line. Java scans it recursively for `.jpg`, `.jpeg`, and `.png` files. A Python script loads the pretrained CLIP model and assigns each image one of nine broad categories. Java copies successfully classified files into category folders and reports the total. Images that cannot be classified are skipped and remain in the original folder; no `unclassified` folder is created. Repeated filenames receive numbered suffixes. The default desktop output is a sibling folder named `<input>-sorted`.
 
 ![System diagram](docs/system-diagram.svg)
 
@@ -51,7 +51,7 @@ java -cp build App "C:\path\to\photos" "C:\path\to\sorted-photos"
 Example output for two valid images might be:
 
 ```text
-Found 2 images; copied 2 to C:\path\to\sorted-photos; unclassified 0.
+Found 2 images; copied 2 to C:\path\to\sorted-photos; skipped 0 because classification failed.
 ```
 
 The resulting folder might contain `animals/dog.jpg` and `nature/park.png`; the exact categories depend on model predictions. For an empty folder, the app reports `Found 0 images; copied 0 ...` without creating output. A missing folder or unavailable model produces an error message instead of silently copying files.
@@ -73,7 +73,7 @@ java -cp build App "C:\path\to\photos" "C:\path\to\sorted-photos" python "cats,d
 - [x] Classify images with a pretrained model.
 - [x] Copy images into category folders without changing originals.
 - [x] Display counts and output location in Swing.
-- [x] Handle empty folders, missing input, unreadable images, and name collisions.
+- [x] Handle empty folders, missing input, unreadable images, and name collisions; skip images that fail classification.
 
 ### Future Features
 
