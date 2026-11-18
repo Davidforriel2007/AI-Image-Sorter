@@ -1,5 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 public class SorterSmokeTest {
     public static void main(String[] args) throws Exception {
@@ -21,6 +22,19 @@ public class SorterSmokeTest {
         ImageSorter.Result second = ImageSorter.sort(input, output, java, classifier);
         check(second.found == 2, "output excluded from scan");
         check(Files.exists(output.resolve("animals/photo (4).jpg")), "rerun collision copy");
+        Path customInput = Files.createDirectory(root.resolve("custom-input"));
+        Files.writeString(customInput.resolve("cat.jpg"), "cat");
+        ImageSorter.Result custom = ImageSorter.sort(customInput, root.resolve("custom-output"),
+                java, classifier, List.of("cats", "dogs"));
+        check(custom.copied == 1, "custom category count");
+        check(Files.exists(root.resolve("custom-output/cats/cat.jpg")), "custom category copy");
+        try {
+            ImageSorter.sort(input, root.resolve("invalid-output"), java, classifier,
+                    List.of("../escape"));
+            throw new AssertionError("invalid category should fail");
+        } catch (java.io.IOException expected) {
+            check(expected.getMessage().contains("Categories"), "invalid category message");
+        }
 
         Path empty = Files.createDirectory(root.resolve("empty"));
         check(ImageSorter.sort(empty, root.resolve("empty-output"), java, classifier).found == 0,

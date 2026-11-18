@@ -42,6 +42,11 @@ public final class ImageSorter {
 
     public static Result sort(Path input, Path output, String python, Path script)
             throws IOException, InterruptedException {
+        return sort(input, output, python, script, List.of());
+    }
+
+    public static Result sort(Path input, Path output, String python, Path script,
+            List<String> customCategories) throws IOException, InterruptedException {
         input = input.toAbsolutePath().normalize();
         output = output.toAbsolutePath().normalize();
         if (!Files.isDirectory(input)) {
@@ -52,6 +57,14 @@ public final class ImageSorter {
         }
         if (output.equals(input)) {
             throw new IOException("Output folder must differ from input folder.");
+        }
+        for (String category : customCategories) {
+            if (!category.matches("[a-z][a-z0-9_-]{0,30}")) {
+                throw new IOException("Categories must be lowercase words (letters, digits, _ or -): " + category);
+            }
+        }
+        if (customCategories.size() > 20 || customCategories.stream().distinct().count() != customCategories.size()) {
+            throw new IOException("Use at most 20 distinct categories.");
         }
 
         final Path excludedOutput = output;
@@ -67,7 +80,11 @@ public final class ImageSorter {
             return new Result(0, 0, 0, output);
         }
 
-        ProcessBuilder builder = new ProcessBuilder(python, script.toAbsolutePath().toString());
+        List<String> command = new ArrayList<>(List.of(python, script.toAbsolutePath().toString()));
+        if (!customCategories.isEmpty()) {
+            command.add("--categories=" + String.join(",", customCategories));
+        }
+        ProcessBuilder builder = new ProcessBuilder(command);
         Path errors = Files.createTempFile("image-sorter-errors-", ".txt");
         builder.redirectError(errors.toFile());
         List<String> categories = new ArrayList<>();
@@ -97,7 +114,8 @@ public final class ImageSorter {
 
         // Validate all model output before creating any destination files.
         for (String category : categories) {
-            if (!CATEGORIES.contains(category)) {
+            if (!category.equals("unclassified") && !(customCategories.isEmpty()
+                    ? CATEGORIES.contains(category) : customCategories.contains(category))) {
                 throw new IOException("Classifier returned an unknown category: " + category);
             }
         }

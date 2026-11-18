@@ -17,13 +17,13 @@ The model is downloaded from Hugging Face on first use and cached locally. The f
 ## Tech Stack
 
 - Java 17 or newer, Swing, and Java NIO for the app and file operations.
-- Python 3.10–3.12, Pillow, Transformers, and PyTorch for image classification.
+- Python 3.10–3.13, Pillow, Transformers, and PyTorch for image classification.
 - OpenAI CLIP (`openai/clip-vit-base-patch32`) from Hugging Face for zero-shot labels.
 - Local files for inputs and outputs; no database or image upload.
 
 ## Setup
 
-Run these commands from a fresh terminal. Install [JDK 17+](https://adoptium.net/) and [Python 3.10–3.12](https://www.python.org/downloads/) first. On Windows, select the Python installer option that adds Python to PATH.
+Run these commands from a fresh terminal. Install [JDK 17+](https://adoptium.net/) and [Python 3.10–3.13](https://www.python.org/downloads/) first. On Windows, select the Python installer option that adds Python to PATH.
 
 ```powershell
 git clone https://github.com/Davidforiel2007/AI-Image-Sorter.git
@@ -39,6 +39,8 @@ java -cp build App
 On macOS or Linux, activate the environment with `source .venv/bin/activate`, create `build` with `mkdir -p build`, and compile with `javac -d build src/java/*.java`.
 
 In the window, click **Choose Folder** and then **Sort Images**. The status box shows the count and output path. Leave the terminal in the repository root while the app is open; it uses `src/python/classify.py` from there.
+
+For your own AI categories, enter a comma-separated list such as `cats,dogs,receipts` before sorting. Category names use lowercase letters, digits, underscores, or hyphens; spaces are not supported. The model compares every image against the categories you supply, so include all categories you want to use. Leave the field blank for the built-in categories.
 
 For command line use:
 
@@ -56,6 +58,12 @@ The resulting folder might contain `animals/dog.jpg` and `nature/park.png`; the 
 
 If the virtual environment's Python executable is not named `python`, the command line accepts it as a third argument. The desktop app expects `python` on PATH.
 
+To use custom categories from the command line, pass the Python command and then the category list:
+
+```powershell
+java -cp build App "C:\path\to\photos" "C:\path\to\sorted-photos" python "cats,dogs,receipts"
+```
+
 ## Roadmap
 
 ### MVP
@@ -70,7 +78,7 @@ If the virtual environment's Python executable is not named `python`, the comman
 ### Future Features
 
 - [ ] Search images with natural-language descriptions.
-- [ ] Support custom, user-defined AI categories.
+- [x] Support custom, user-defined AI categories.
 - [ ] Detect duplicate or visually similar images.
 
 ## Verification
@@ -82,7 +90,7 @@ javac -d build src/java/*.java tests/*.java
 java -cp build SorterSmokeTest
 ```
 
-The actual CLIP model needs the Python dependencies and a first-run download. Its end-to-end execution should be checked on a machine with those prerequisites before submission.
+The real CLIP path was also run through the Java command line on Windows with Python 3.13 and JDK 26, using both built-in and custom categories. The first run downloads the model, so allow extra time for that step on a fresh machine.
 
 ## Demo
 
