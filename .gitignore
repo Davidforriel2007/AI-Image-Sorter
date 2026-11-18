@@ -25,6 +25,7 @@ replay_pid*
 
 # Local Python environment and model caches
 .venv/
+.deps/
 __pycache__/
 .pytest_cache/
 build/

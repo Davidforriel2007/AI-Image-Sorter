@@ -5,6 +5,7 @@ Output: one category per line on stdout, in the same order.
 Diagnostics go to stderr so the Java caller can distinguish them from results.
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -26,6 +27,14 @@ CATEGORIES = {
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--categories", help="comma-separated custom categories")
+    args = parser.parse_args()
+    categories = (
+        {category: "a photo of " + category.replace("_", " ").replace("-", " ")
+         for category in args.categories.split(",")}
+        if args.categories else CATEGORIES
+    )
     paths = [Path(line.rstrip("\r\n")) for line in sys.stdin]
     if not paths:
         return 0
@@ -40,14 +49,14 @@ def main() -> int:
         print(f"Could not load the image model: {exc}", file=sys.stderr)
         return 1
 
-    labels = list(CATEGORIES.values())
+    labels = list(categories.values())
     for path in paths:
         try:
             with Image.open(path) as image:
                 image.load()
                 predictions = classifier(image.convert("RGB"), candidate_labels=labels)
             best_label = predictions[0]["label"]
-            category = next(key for key, label in CATEGORIES.items() if label == best_label)
+            category = next(key for key, label in categories.items() if label == best_label)
             print(category, flush=True)
         except (OSError, UnidentifiedImageError, ValueError) as exc:
             print(f"Could not classify {path.name}: {exc}", file=sys.stderr)
