@@ -1,0 +1,62 @@
+"""Classify local images into a small set of useful sorting categories.
+
+Input: one absolute image path per UTF-8 line on stdin.
+Output: one category per line on stdout, in the same order.
+Diagnostics go to stderr so the Java caller can distinguish them from results.
+"""
+
+import sys
+from pathlib import Path
+
+from PIL import Image, UnidentifiedImageError
+from transformers import pipeline
+
+
+CATEGORIES = {
+    "animals": "a photo of an animal",
+    "food": "a photo of food",
+    "people": "a photo of people",
+    "nature": "a photo of a landscape or plants",
+    "vehicles": "a photo of a vehicle",
+    "buildings": "a photo of a building",
+    "screenshots": "a screenshot of a computer or phone screen",
+    "documents": "a photo of a document with text",
+    "objects": "a photo of an everyday object",
+}
+
+
+def main() -> int:
+    paths = [Path(line.rstrip("\r\n")) for line in sys.stdin]
+    if not paths:
+        return 0
+
+    try:
+        classifier = pipeline(
+            task="zero-shot-image-classification",
+            model="openai/clip-vit-base-patch32",
+            device=-1,
+        )
+    except Exception as exc:
+        print(f"Could not load the image model: {exc}", file=sys.stderr)
+        return 1
+
+    labels = list(CATEGORIES.values())
+    for path in paths:
+        try:
+            with Image.open(path) as image:
+                image.load()
+                predictions = classifier(image.convert("RGB"), candidate_labels=labels)
+            best_label = predictions[0]["label"]
+            category = next(key for key, label in CATEGORIES.items() if label == best_label)
+            print(category, flush=True)
+        except (OSError, UnidentifiedImageError, ValueError) as exc:
+            print(f"Could not classify {path.name}: {exc}", file=sys.stderr)
+            print("unclassified", flush=True)
+        except Exception as exc:
+            print(f"Could not classify {path.name}: {exc}", file=sys.stderr)
+            print("unclassified", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

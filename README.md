@@ -1,120 +1,96 @@
 # AI Image Sorter
 
-A desktop application that helps users organize photos and screenshots by automatically classifying image content.
-
-> **Project status:** Planning and repository setup. The application is not implemented yet, so the setup and usage instructions below describe the intended workflow rather than a working release.
+A Java desktop app that uses a pretrained image model to copy photos and screenshots into content-based folders.
 
 ## The Problem
 
-I often struggle to find specific photos on my phone or screenshots on my laptop, especially when I want to share an image with a friend or decide what to keep. Existing photo organization features, such as face recognition, help in some cases but do not always organize images according to their content or my preferences. This project aims to reduce the time spent manually searching and sorting images.
+Finding a particular photo or screenshot in a large, mixed folder takes time. AI Image Sorter makes a separate organized copy of the folder so the originals remain untouched.
 
-## How It Works (MVP)
+## How It Works
 
-The first version will:
+Choose a folder in the Swing app or pass folders on the command line. Java scans it recursively for `.jpg`, `.jpeg`, and `.png` files. A Python script loads the pretrained CLIP model and assigns each image one of nine broad categories. Java copies the files into category folders and reports the total. Unreadable images go into `unclassified`. Repeated filenames receive numbered suffixes. The default desktop output is a sibling folder named `<input>-sorted`.
 
-1. Let the user select a folder containing photos and screenshots.
-2. Find supported image files (`.jpg`, `.jpeg`, `.png`).
-3. Send image paths to a Python script that uses a pretrained image classification model.
-4. Group images by predicted category and **copy** them to category folders, leaving originals unchanged.
-5. Display the classification and sorting results in a simple Java Swing interface.
+![System diagram](docs/system-diagram.svg)
 
-### System Diagram
-
-The following diagram illustrates the workflow of the AI Image Sorter, from folder selection and image scanning to AI classification, file organization, and displaying the results.
-
-![AI Image Sorter System Diagram](docs/system-diagram.png)
-
-## Eisenhower Matrix
-
-The Eisenhower Matrix organizes project priorities into four categories: **DO** (essential MVP features), **SCHEDULE** (future improvements), **DELEGATE** (existing tools and libraries), and **DELETE** (features outside the project scope).
-
-**Matrix image placeholder:** I will add my completed Eisenhower Matrix as `docs/eisenhower-matrix.png`.
-
-![AI Image Sorter Eisenhower Matrix](docs/eisenhower-matrix.png)
+The model is downloaded from Hugging Face on first use and cached locally. The first run needs internet access. Later runs can use the cache offline. Classification is probabilistic; review the generated folders before relying on them.
 
 ## Tech Stack
 
-- **Java:** Main application and file management.
-- **Java Swing:** Desktop user interface.
-- **Java NIO:** File scanning and copying.
-- **Python:** Image classification script.
-- **Pillow:** Image loading and preprocessing.
-- **Hugging Face Transformers:** Pretrained image classification model.
-- **JSON:** Local storage of image paths, categories, and classification results.
-- **Data source:** User-selected images stored locally. No external image-data API is planned for the MVP.
+- Java 17 or newer, Swing, and Java NIO for the app and file operations.
+- Python 3.10–3.12, Pillow, Transformers, and PyTorch for image classification.
+- OpenAI CLIP (`openai/clip-vit-base-patch32`) from Hugging Face for zero-shot labels.
+- Local files for inputs and outputs; no database or image upload.
 
 ## Setup
 
-**Not available yet:** These instructions will be completed and tested as the application is built. For now, you can clone the planning repository:
+Run these commands from a fresh terminal. Install [JDK 17+](https://adoptium.net/) and [Python 3.10–3.12](https://www.python.org/downloads/) first. On Windows, select the Python installer option that adds Python to PATH.
 
-```bash
+```powershell
 git clone https://github.com/Davidforiel2007/AI-Image-Sorter.git
 cd AI-Image-Sorter
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+New-Item -ItemType Directory -Force build | Out-Null
+javac -d build src/java/*.java
+java -cp build App
 ```
 
-## Usage
+On macOS or Linux, activate the environment with `source .venv/bin/activate`, create `build` with `mkdir -p build`, and compile with `javac -d build src/java/*.java`.
 
-**Planned workflow (not yet runnable):**
+In the window, click **Choose Folder** and then **Sort Images**. The status box shows the count and output path. Leave the terminal in the repository root while the app is open; it uses `src/python/classify.py` from there.
 
-1. Launch AI Image Sorter.
-2. Select a folder of images.
-3. Click **Sort** to classify the images.
-4. Review the predicted categories and resulting folders.
-5. Find organized **copies** of the images in the output directory. Originals stay in place.
+For command line use:
 
-Actual launch commands and a tested usage example will be added when the MVP works.
+```powershell
+java -cp build App "C:\path\to\photos" "C:\path\to\sorted-photos"
+```
+
+Example output for two valid images might be:
+
+```text
+Found 2 images; copied 2 to C:\path\to\sorted-photos; unclassified 0.
+```
+
+The resulting folder might contain `animals/dog.jpg` and `nature/park.png`; the exact categories depend on model predictions. For an empty folder, the app reports `Found 0 images; copied 0 ...` without creating output. A missing folder or unavailable model produces an error message instead of silently copying files.
+
+If the virtual environment's Python executable is not named `python`, the command line accepts it as a third argument. The desktop app expects `python` on PATH.
 
 ## Roadmap
 
-### MVP (Version 1.0)
+### MVP
 
-- [ ] Select an image folder.
-- [ ] Scan supported image files.
-- [ ] Classify images using a pretrained model.
-- [ ] Copy images into category folders.
-- [ ] Display results in a Java Swing interface.
+- [x] Select an image folder in Swing.
+- [x] Scan supported image files recursively.
+- [x] Classify images with a pretrained model.
+- [x] Copy images into category folders without changing originals.
+- [x] Display counts and output location in Swing.
+- [x] Handle empty folders, missing input, unreadable images, and name collisions.
 
-### Future Features (Version 2.0+)
+### Future Features
 
-- [ ] Search for images using natural-language descriptions.
+- [ ] Search images with natural-language descriptions.
 - [ ] Support custom, user-defined AI categories.
 - [ ] Detect duplicate or visually similar images.
 
-## Development Milestones
+## Verification
 
-Each milestone is intended to correspond to one meaningful Git commit:
+The Java smoke test uses a stand-in classifier to check scanning, copying, collisions, reruns, empty input, and missing input:
 
-1. Set up repository structure and planning documentation.
-2. Implement image folder selection.
-3. Implement image file scanning.
-4. Build the Python image classification script.
-5. Connect Java and Python.
-6. Create category folders and copy classified images.
-7. Build the Java Swing interface and show results.
-8. Test error handling and finish the README and documentation.
-
-## Project Documentation
-
-- **Eisenhower Matrix:** See the [Eisenhower Matrix section](#eisenhower-matrix) above (image to be added).
-- **System Diagram:** [View the system diagram](docs/system-diagram.png).
-
-## Planned Folder Structure
-
-```text
-AI-Image-Sorter/
-├── src/
-│   ├── java/
-│   └── python/
-├── tests/
-├── docs/
-│   ├── system-diagram.png
-│   └── eisenhower-matrix.png  (to be added)
-├── README.md
-├── requirements.txt
-└── .gitignore
+```powershell
+javac -d build src/java/*.java tests/*.java
+java -cp build SorterSmokeTest
 ```
 
-Some files and folders above will be created later as development progresses.
+The actual CLIP model needs the Python dependencies and a first-run download. Its end-to-end execution should be checked on a machine with those prerequisites before submission.
+
+## Demo
+
+Video walkthrough: pending recording. The walkthrough should show the problem, a live sort, the classification and copy code, and the roadmap in 3–4 minutes.
+
+## Planning
+
+The original [Eisenhower Matrix](docs/eisenhower-matrix.png) records the project priorities. The [current system diagram](docs/system-diagram.svg) reflects the implemented workflow.
 
 ## Author
 
