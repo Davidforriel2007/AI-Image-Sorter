@@ -27,6 +27,8 @@ CATEGORIES = {
 
 
 def main() -> int:
+    # Java sends UTF-8 paths; Windows otherwise decodes piped stdin using its legacy code page.
+    sys.stdin.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--categories", help="comma-separated custom categories")
     args = parser.parse_args()
