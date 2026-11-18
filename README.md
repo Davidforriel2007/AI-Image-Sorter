@@ -39,6 +39,8 @@ Open **http://127.0.0.1:8765** in a desktop browser. On macOS or Linux, activate
 
 Click **Choose folder**, or drop JPG/PNG files onto the upload area. Click **Sort my images** to run the model. Filter the resulting gallery by category, inspect an image, or click **Download ZIP** for organized copies. Browser selections are temporarily copied into `.runs`, and the temporary input copies are removed after a successful sort. Your source images are never moved.
 
+The local website has no fixed image-count or total-upload-size limit. Large folders still need enough free disk space for temporary uploads, sorted copies, and a ZIP if you download one; sorting can take a long time. The browser and operating system may impose their own practical limits.
+
 For your own AI categories, enter a comma-separated list such as `cats,dogs,receipts` before sorting. Category names use lowercase letters, digits, underscores, or hyphens; spaces are not supported. The model compares every image against the categories you supply, so include all categories you want to use. Leave the field blank for the built-in categories.
 
 ### Optional Java desktop and command line interfaces

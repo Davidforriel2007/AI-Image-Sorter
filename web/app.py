@@ -18,11 +18,13 @@ RUNS = ROOT / ".runs"
 BUILD = ROOT / "build"
 SOURCES = sorted((ROOT / "src" / "java").glob("*.java"))
 ALLOWED = {".jpg", ".jpeg", ".png"}
-MAX_UPLOAD = 500 * 1024 * 1024
 compile_lock = threading.Lock()
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD
+# The server runs only on localhost. Let available storage, rather than an
+# arbitrary multipart size or part count, determine how large a folder can be.
+app.config["MAX_CONTENT_LENGTH"] = None
+app.config["MAX_FORM_PARTS"] = None
 
 
 def prepare_java():
@@ -97,9 +99,7 @@ def sort_images():
             command.append(",".join(categories))
         try:
             result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
-                                    timeout=900, check=False)
-        except subprocess.TimeoutExpired as exc:
-            raise RuntimeError("Sorting took too long. Try a smaller selection.") from exc
+                                    check=False)
         except OSError as exc:
             raise RuntimeError(f"Could not start Java: {exc}") from exc
         if result.returncode:
@@ -156,7 +156,7 @@ def download(run_id):
 
 @app.errorhandler(413)
 def too_large(_error):
-    return jsonify(error="Selection is too large. Choose less than 500 MB of images."), 413
+    return jsonify(error="The server could not accept this upload. Check available disk space and try again."), 413
 
 
 if __name__ == "__main__":
