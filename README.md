@@ -41,7 +41,7 @@ Click **Choose folder**, or drop JPG/PNG files onto the upload area. Click **Sor
 
 The local website has no fixed image-count or total-upload-size limit. Large folders still need enough free disk space for temporary uploads, sorted copies, and a ZIP if you download one; sorting can take a long time. The browser and operating system may impose their own practical limits.
 
-For your own AI categories, enter a comma-separated list such as `cats,dogs,receipts` before sorting. Category names use lowercase letters, digits, underscores, or hyphens; spaces are not supported. The model compares every image against the categories you supply, so include all categories you want to use. Leave the field blank for the built-in categories.
+For your own AI categories, enter a comma-separated list such as `cats,dogs,receipts` before sorting. These categories are added to the built-in categories, so entering only `animals` will not force every image into `animals`. Category names use lowercase letters, digits, underscores, or hyphens; spaces are not supported. Leave the field blank to use only the built-in categories.
 
 ### Optional Java desktop and command line interfaces
 

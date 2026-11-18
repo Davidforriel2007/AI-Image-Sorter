@@ -114,8 +114,8 @@ public final class ImageSorter {
 
         // Validate all model output before creating any destination files.
         for (String category : categories) {
-            if (!category.equals("unclassified") && !(customCategories.isEmpty()
-                    ? CATEGORIES.contains(category) : customCategories.contains(category))) {
+            if (!category.equals("unclassified") && !CATEGORIES.contains(category)
+                    && !customCategories.contains(category)) {
                 throw new IOException("Classifier returned an unknown category: " + category);
             }
         }

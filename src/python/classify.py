@@ -30,13 +30,14 @@ def main() -> int:
     # Java sends UTF-8 paths; Windows otherwise decodes piped stdin using its legacy code page.
     sys.stdin.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--categories", help="comma-separated custom categories")
+    parser.add_argument("--categories", help="comma-separated categories to add to the built-in set")
     args = parser.parse_args()
-    categories = (
-        {category: "a photo of " + category.replace("_", " ").replace("-", " ")
-         for category in args.categories.split(",")}
-        if args.categories else CATEGORIES
-    )
+    categories = dict(CATEGORIES)
+    if args.categories:
+        for category in args.categories.split(","):
+            categories.setdefault(
+                category, "a photo of " + category.replace("_", " ").replace("-", " ")
+            )
     paths = [Path(line.rstrip("\r\n")) for line in sys.stdin]
     if not paths:
         return 0

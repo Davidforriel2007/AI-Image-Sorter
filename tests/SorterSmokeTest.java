@@ -24,10 +24,13 @@ public class SorterSmokeTest {
         check(Files.exists(output.resolve("animals/photo (4).jpg")), "rerun collision copy");
         Path customInput = Files.createDirectory(root.resolve("custom-input"));
         Files.writeString(customInput.resolve("cat.jpg"), "cat");
+        Files.writeString(customInput.resolve("person.jpg"), "person");
         ImageSorter.Result custom = ImageSorter.sort(customInput, root.resolve("custom-output"),
                 java, classifier, List.of("cats", "dogs"));
-        check(custom.copied == 1, "custom category count");
+        check(custom.copied == 2, "custom category count");
         check(Files.exists(root.resolve("custom-output/cats/cat.jpg")), "custom category copy");
+        check(Files.exists(root.resolve("custom-output/people/person.jpg")),
+                "built-in category remains available with custom categories");
         Path mixedInput = Files.createDirectory(root.resolve("mixed-input"));
         Files.writeString(mixedInput.resolve("good.jpg"), "good");
         Files.writeString(mixedInput.resolve("bad.jpg"), "bad");

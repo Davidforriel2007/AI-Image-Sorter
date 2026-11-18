@@ -12,7 +12,8 @@ public class FakeClassifier {
                 new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
             String path;
             while ((path = reader.readLine()) != null) {
-                System.out.println(path.endsWith("bad.jpg") ? "unclassified" : category);
+                System.out.println(path.endsWith("bad.jpg") ? "unclassified"
+                        : path.endsWith("person.jpg") ? "people" : category);
             }
         }
     }
