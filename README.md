@@ -14,6 +14,8 @@ Choose a folder or images in the browser. The local Flask server receives them a
 
 The model is downloaded from Hugging Face on first use and cached locally. The first run needs internet access. Later runs can use the cache offline. Classification is probabilistic; review the generated folders before relying on them.
 
+The browser shows a short tutorial on first use. Click **Replay tutorial** in the header to see it again.
+
 ## Tech Stack
 
 - Java 17 or newer and Java NIO for scanning and sorting; Swing remains available as an alternate desktop interface.
@@ -24,7 +26,7 @@ The model is downloaded from Hugging Face on first use and cached locally. The f
 
 ## Setup
 
-Run these commands from a fresh terminal. Install [JDK 17+](https://adoptium.net/) and [Python 3.10–3.13](https://www.python.org/downloads/) first. On Windows, select the Python installer option that adds Python to PATH.
+Run these commands from a fresh terminal. Install Git, [JDK 17+](https://adoptium.net/), and [Python 3.10–3.13](https://www.python.org/downloads/) first. The JDK must include `javac`. On Windows, select the Python installer option that adds Python to PATH.
 
 ```powershell
 git clone https://github.com/Davidforiel2007/AI-Image-Sorter.git
@@ -35,7 +37,16 @@ python -m pip install -r requirements.txt
 python web/app.py
 ```
 
-Open **http://127.0.0.1:8765** in a desktop browser. On macOS or Linux, activate the environment with `source .venv/bin/activate` and run the same `python web/app.py` command. Keep the terminal open while using the website. The server compiles the Java sorter when needed, so the JDK must provide both `java` and `javac` on PATH.
+On macOS or Linux, use the same clone and `cd` commands, then run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python web/app.py
+```
+
+Open **http://127.0.0.1:8765** in a desktop browser. Keep the terminal open while using the website. The server compiles the Java sorter when needed, so `java` and `javac` must be on PATH. The first image sort also downloads the CLIP model, so it takes longer than starting the website.
 
 Click **Choose folder**, or drop JPG/PNG files onto the upload area. Click **Sort my images** to run the model. Filter the resulting gallery by category, inspect an image, or click **Download ZIP** for organized copies. Browser selections are temporarily copied into `.runs`, and the temporary input copies are removed after a successful sort. Your source images are never moved.
 
@@ -93,6 +104,7 @@ java -cp build App "C:\path\to\photos" "C:\path\to\sorted-photos" python "cats,d
 
 - [ ] Search images with natural-language descriptions.
 - [x] Support custom, user-defined AI categories.
+- [x] Guide first-time browser users with a replayable tutorial.
 - [ ] Detect duplicate or visually similar images.
 
 ## Verification

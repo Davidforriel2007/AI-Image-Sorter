@@ -11,5 +11,5 @@
     <rect x="850" y="75" width="145" height="88" rx="10" fill="#dbeafe" stroke="#60a5fa"/><text x="922" y="111">Gallery, ZIP</text><text x="922" y="136">or output path</text>
   </g>
   <g stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"><path d="M180 119 H220"/><path d="M380 119 H420"/><path d="M595 119 H635"/><path d="M805 119 H845"/></g>
-  <text x="510" y="210" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#475569">Original images remain in the input folder</text>
+  <text x="510" y="210" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#475569">Original source images remain untouched</text>
 </svg>

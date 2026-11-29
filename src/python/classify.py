@@ -9,7 +9,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 from transformers import pipeline
 
 
@@ -76,10 +76,8 @@ def main() -> int:
             best_label = predictions[0]["label"]
             category = label_to_category[best_label]
             print(category, flush=True)
-        except (OSError, UnidentifiedImageError, ValueError) as exc:
-            print(f"Could not classify {path.name}: {exc}", file=sys.stderr)
-            print("unclassified", flush=True)
         except Exception as exc:
+            # Keep one output line per input path even if a single image or model call fails.
             print(f"Could not classify {path.name}: {exc}", file=sys.stderr)
             print("unclassified", flush=True)
     return 0

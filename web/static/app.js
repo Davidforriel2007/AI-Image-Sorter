@@ -259,7 +259,7 @@ const tutorialSteps = [
   }
 ];
 let tutorialIndex = 0;
-let tutorialHighlight = null;
+let tutorialTarget = null;
 let tutorialPreviousFocus = null;
 
 function positionTutorialCard() {
@@ -277,6 +277,7 @@ function positionTutorialCard() {
   tutorialCard.style.transform = 'none';
   const rect = target.getBoundingClientRect();
   const inset = 8;
+  // The large shadow dims the page while leaving the current control visible.
   tutorialBackdrop.style.cssText = `inset:auto;top:${Math.max(0, rect.top - inset)}px;left:${Math.max(0, rect.left - inset)}px;width:${Math.min(window.innerWidth, rect.width + inset * 2)}px;height:${Math.min(window.innerHeight, rect.height + inset * 2)}px;box-shadow:0 0 0 100vmax #08070bc7;background:transparent;border:2px solid #e8cbbc;border-radius:14px`;
   if (window.innerWidth <= 600) {
     tutorialCard.style.top = 'auto';
@@ -304,22 +305,22 @@ function positionTutorialCard() {
 
 function showTutorialStep() {
   const step = tutorialSteps[tutorialIndex];
-  tutorialHighlight = step.target ? document.getElementById(step.target) : null;
+  tutorialTarget = step.target ? document.getElementById(step.target) : null;
   tutorialTitle.textContent = step.title;
   tutorialDescription.textContent = step.description;
   tutorialStepCount.textContent = `Step ${tutorialIndex + 1} of ${tutorialSteps.length}`;
   tutorialProgressFill.style.width = `${(tutorialIndex + 1) / tutorialSteps.length * 100}%`;
   tutorialBack.disabled = tutorialIndex === 0;
   tutorialNext.textContent = tutorialIndex === tutorialSteps.length - 1 ? 'Finish' : 'Next';
-  if (tutorialHighlight) {
-    tutorialHighlight.scrollIntoView({block: 'center', behavior: 'auto'});
+  if (tutorialTarget) {
+    tutorialTarget.scrollIntoView({block: 'center', behavior: 'auto'});
   }
   requestAnimationFrame(positionTutorialCard);
   tutorialCard.focus();
 }
 
 function finishTutorial() {
-  tutorialHighlight = null;
+  tutorialTarget = null;
   tutorialOverlay.hidden = true;
   tutorialCard.hidden = true;
   try { localStorage.setItem(tutorialStorageKey, 'done'); } catch (_) { /* Storage may be disabled. */ }
