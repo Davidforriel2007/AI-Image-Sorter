@@ -4,6 +4,7 @@ const folderButton = document.getElementById('folderButton');
 const filesButton = document.getElementById('filesButton');
 const dropzone = document.getElementById('dropzone');
 const clearButton = document.getElementById('clearButton');
+const selectionLine = document.getElementById('selectionLine');
 const selectionLabel = document.getElementById('selectionLabel');
 const categoriesInput = document.getElementById('categoriesInput');
 const sortButton = document.getElementById('sortButton');
@@ -58,7 +59,7 @@ function selectFiles(files) {
   sortedItems = null;
   activeCategory = 'all';
   selectionLabel.textContent = `${accepted.length} image${accepted.length === 1 ? '' : 's'} selected`;
-  clearButton.hidden = false;
+  selectionLine.hidden = false;
   sortButton.disabled = false;
   resultStrip.hidden = true;
   downloadButton.hidden = true;
@@ -203,8 +204,8 @@ clearButton.addEventListener('click', () => {
   selectedFiles = [];
   sortedItems = null;
   activeCategory = 'all';
-  selectionLabel.textContent = 'No images selected';
-  clearButton.hidden = true;
+  selectionLabel.textContent = '';
+  selectionLine.hidden = true;
   sortButton.disabled = true;
   galleryToolbar.hidden = true;
   downloadButton.hidden = true;
@@ -218,3 +219,159 @@ document.getElementById('closePreview').addEventListener('click', () => previewD
 previewDialog.addEventListener('click', event => {
   if (event.target === previewDialog) previewDialog.close();
 });
+
+const tutorialOverlay = document.getElementById('tutorialOverlay');
+const tutorialBackdrop = document.getElementById('tutorialBackdrop');
+const tutorialCard = document.getElementById('tutorialCard');
+const tutorialTitle = document.getElementById('tutorialTitle');
+const tutorialDescription = document.getElementById('tutorialDescription');
+const tutorialProgressFill = document.getElementById('tutorialProgressFill');
+const tutorialStepCount = document.getElementById('tutorialStepCount');
+const tutorialSkip = document.getElementById('tutorialSkip');
+const tutorialBack = document.getElementById('tutorialBack');
+const tutorialNext = document.getElementById('tutorialNext');
+const replayTutorial = document.getElementById('replayTutorial');
+const tutorialStorageKey = 'ai-image-sorter-tutorial-v1';
+const tutorialSteps = [
+  {
+    title: 'Welcome to AI Image Sorter',
+    description: 'This quick tour shows you how to turn a mixed folder into an organized collection. Your original files stay where they are.'
+  },
+  {
+    title: 'Add your images',
+    description: 'Choose a folder, select individual JPG or PNG images, or drop images here. You can preview your selection before sorting.',
+    target: 'dropzone'
+  },
+  {
+    title: 'Choose your categories',
+    description: 'The built-in categories work right away. You can add up to 20 custom category names, separated by commas.',
+    target: 'categoriesInput'
+  },
+  {
+    title: 'Start sorting',
+    description: 'Click Sort my images after selecting files. The first run can take longer while the model downloads.',
+    target: 'sortButton'
+  },
+  {
+    title: 'Explore your gallery',
+    description: 'Your sorted images appear here. After sorting, use the category filters, open any image for a closer look, or download a ZIP of the organized copies.',
+    target: 'galleryBody'
+  }
+];
+let tutorialIndex = 0;
+let tutorialHighlight = null;
+let tutorialPreviousFocus = null;
+
+function positionTutorialCard() {
+  if (tutorialOverlay.hidden) return;
+  const targetId = tutorialSteps[tutorialIndex].target;
+  const target = targetId && document.getElementById(targetId);
+  if (!target) {
+    tutorialBackdrop.style.cssText = '';
+    tutorialCard.style.top = '50%';
+    tutorialCard.style.bottom = 'auto';
+    tutorialCard.style.left = '50%';
+    tutorialCard.style.transform = 'translate(-50%, -50%)';
+    return;
+  }
+  tutorialCard.style.transform = 'none';
+  const rect = target.getBoundingClientRect();
+  const inset = 8;
+  tutorialBackdrop.style.cssText = `inset:auto;top:${Math.max(0, rect.top - inset)}px;left:${Math.max(0, rect.left - inset)}px;width:${Math.min(window.innerWidth, rect.width + inset * 2)}px;height:${Math.min(window.innerHeight, rect.height + inset * 2)}px;box-shadow:0 0 0 100vmax #08070bc7;background:transparent;border:2px solid #e8cbbc;border-radius:14px`;
+  if (window.innerWidth <= 600) {
+    tutorialCard.style.top = 'auto';
+    tutorialCard.style.bottom = '16px';
+    tutorialCard.style.left = '16px';
+    tutorialCard.style.transform = 'none';
+    return;
+  }
+  const cardWidth = tutorialCard.offsetWidth;
+  const cardHeight = tutorialCard.offsetHeight;
+  const gap = 18;
+  const top = rect.bottom + cardHeight + gap <= window.innerHeight - 16
+    ? rect.bottom + gap
+    : rect.top - cardHeight - gap >= 16
+      ? rect.top - cardHeight - gap
+      : Math.max(16, (window.innerHeight - cardHeight) / 2);
+  const left = Math.max(16, Math.min(
+    rect.left + rect.width / 2 - cardWidth / 2,
+    window.innerWidth - cardWidth - 16
+  ));
+  tutorialCard.style.top = `${top}px`;
+  tutorialCard.style.bottom = 'auto';
+  tutorialCard.style.left = `${left}px`;
+}
+
+function showTutorialStep() {
+  const step = tutorialSteps[tutorialIndex];
+  tutorialHighlight = step.target ? document.getElementById(step.target) : null;
+  tutorialTitle.textContent = step.title;
+  tutorialDescription.textContent = step.description;
+  tutorialStepCount.textContent = `Step ${tutorialIndex + 1} of ${tutorialSteps.length}`;
+  tutorialProgressFill.style.width = `${(tutorialIndex + 1) / tutorialSteps.length * 100}%`;
+  tutorialBack.disabled = tutorialIndex === 0;
+  tutorialNext.textContent = tutorialIndex === tutorialSteps.length - 1 ? 'Finish' : 'Next';
+  if (tutorialHighlight) {
+    tutorialHighlight.scrollIntoView({block: 'center', behavior: 'auto'});
+  }
+  requestAnimationFrame(positionTutorialCard);
+  tutorialCard.focus();
+}
+
+function finishTutorial() {
+  tutorialHighlight = null;
+  tutorialOverlay.hidden = true;
+  tutorialCard.hidden = true;
+  try { localStorage.setItem(tutorialStorageKey, 'done'); } catch (_) { /* Storage may be disabled. */ }
+  (tutorialPreviousFocus || replayTutorial).focus();
+}
+
+function startTutorial() {
+  if (!tutorialOverlay.hidden) return;
+  if (previewDialog.open) previewDialog.close();
+  tutorialPreviousFocus = document.activeElement instanceof HTMLElement
+    ? document.activeElement : replayTutorial;
+  tutorialIndex = 0;
+  tutorialOverlay.hidden = false;
+  tutorialCard.hidden = false;
+  showTutorialStep();
+}
+
+replayTutorial.addEventListener('click', startTutorial);
+tutorialSkip.addEventListener('click', finishTutorial);
+tutorialBack.addEventListener('click', () => {
+  if (tutorialIndex > 0) {
+    tutorialIndex--;
+    showTutorialStep();
+  }
+});
+tutorialNext.addEventListener('click', () => {
+  if (tutorialIndex === tutorialSteps.length - 1) finishTutorial();
+  else {
+    tutorialIndex++;
+    showTutorialStep();
+  }
+});
+tutorialCard.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    finishTutorial();
+  } else if (event.key === 'Tab') {
+    const controls = [tutorialSkip, tutorialBack, tutorialNext].filter(button => !button.disabled);
+    const current = controls.indexOf(document.activeElement);
+    const next = event.shiftKey
+      ? (current <= 0 ? controls.length - 1 : current - 1)
+      : (current + 1) % controls.length;
+    event.preventDefault();
+    controls[next].focus();
+  }
+});
+window.addEventListener('resize', positionTutorialCard);
+window.addEventListener('scroll', positionTutorialCard, {passive: true});
+try {
+  if (localStorage.getItem(tutorialStorageKey) !== 'done') {
+    window.setTimeout(startTutorial, 350);
+  }
+} catch (_) {
+  window.setTimeout(startTutorial, 350);
+}

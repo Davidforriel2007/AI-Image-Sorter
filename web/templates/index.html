@@ -13,13 +13,14 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand-logo" href="/" aria-label="AI Image Sorter home"><span aria-hidden="true">✳</span></a>
+      <button class="tutorial-replay" id="replayTutorial" type="button" aria-label="Replay tutorial">? <span>Replay tutorial</span></button>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">A little order<br>for <em>every image.</em></h1>
-          <p>Drop in a folder of photos and let AI make sense of the mix. Your originals stay right where they are.</p>
+          <p>Drop in a folder of photos and let us make sense of the mix.</p>
         </div>
         <div class="hero-side" aria-hidden="true">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -48,7 +49,7 @@
           <input class="visually-hidden" id="folderInput" type="file" webkitdirectory directory multiple accept="image/jpeg,image/png">
           <input class="visually-hidden" id="filesInput" type="file" multiple accept="image/jpeg,image/png">
 
-          <div class="selection-line"><span id="selectionLabel">No images selected</span><button id="clearButton" type="button" hidden>Clear</button></div>
+          <div class="selection-line" id="selectionLine" hidden><span id="selectionLabel"></span><button id="clearButton" type="button">Clear</button></div>
 
           <div class="field-block">
             <div class="field-heading"><label for="categoriesInput">Custom categories</label><span>OPTIONAL</span></div>
@@ -60,7 +61,6 @@
             <span class="sort-icon">✳</span><span id="sortButtonText">Sort my images</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="privacy-note"><span aria-hidden="true">◇</span> Images stay on this computer. Originals are never moved.</p>
         </aside>
 
         <section class="gallery-panel" aria-labelledby="gallery-title">
@@ -99,5 +99,19 @@
     <div class="preview-meta"><strong id="previewName"></strong><span id="previewCategory"></span></div>
   </dialog>
   <div class="toast" id="toast" role="alert" hidden></div>
+  <div class="tutorial-overlay" id="tutorialOverlay" hidden>
+    <div class="tutorial-backdrop" id="tutorialBackdrop"></div>
+  </div>
+  <section class="tutorial-card" id="tutorialCard" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-describedby="tutorialDescription" tabindex="-1" hidden>
+      <div class="tutorial-heading"><span class="tutorial-mark" aria-hidden="true">✳</span><h2 id="tutorialTitle"></h2></div>
+      <p id="tutorialDescription"></p>
+      <div class="tutorial-progress"><div id="tutorialProgressFill"></div></div>
+      <p class="tutorial-step-count" id="tutorialStepCount"></p>
+      <div class="tutorial-actions">
+        <button class="tutorial-skip" id="tutorialSkip" type="button">Skip tutorial</button>
+        <button class="tutorial-back" id="tutorialBack" type="button">Back</button>
+        <button class="tutorial-next" id="tutorialNext" type="button">Next</button>
+      </div>
+  </section>
 </body>
 </html>
