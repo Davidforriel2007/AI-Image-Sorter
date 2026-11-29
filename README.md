@@ -29,7 +29,7 @@ The browser shows a short tutorial on first use. Click **Replay tutorial** in th
 Run these commands from a fresh terminal. Install Git, [JDK 17+](https://adoptium.net/), and [Python 3.10–3.13](https://www.python.org/downloads/) first. The JDK must include `javac`. On Windows, select the Python installer option that adds Python to PATH.
 
 ```powershell
-git clone https://github.com/Davidforiel2007/AI-Image-Sorter.git
+git clone https://github.com/Davidforriel2007/AI-Image-Sorter.git
 cd AI-Image-Sorter
 python -m venv .venv
 .venv\Scripts\Activate.ps1
