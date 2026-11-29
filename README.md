@@ -120,7 +120,7 @@ The real CLIP path was run through Java on Windows with Python 3.13 and JDK 26, 
 
 ## Demo
 
-Video walkthrough: pending recording. The walkthrough should show the problem, a live sort, the classification and copy code, and the roadmap in 3–4 minutes.
+Video walkthrough (4 minutes): [Watch the demo on Google Drive](https://drive.google.com/file/d/1mcrdx7gmUrT2uZEWBwKin9-FCC6QM0dW/view).
 
 ## Planning
 
