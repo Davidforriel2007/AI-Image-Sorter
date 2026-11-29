@@ -13,6 +13,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand-logo" href="/" aria-label="AI Image Sorter home"><span aria-hidden="true">✳</span></a>
+      <button class="tutorial-replay" id="replayTutorial" type="button" aria-label="Replay tutorial">? <span>Replay tutorial</span></button>
     </header>
 
     <main>
@@ -98,5 +99,19 @@
     <div class="preview-meta"><strong id="previewName"></strong><span id="previewCategory"></span></div>
   </dialog>
   <div class="toast" id="toast" role="alert" hidden></div>
+  <div class="tutorial-overlay" id="tutorialOverlay" hidden>
+    <div class="tutorial-backdrop" id="tutorialBackdrop"></div>
+  </div>
+  <section class="tutorial-card" id="tutorialCard" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-describedby="tutorialDescription" tabindex="-1" hidden>
+      <div class="tutorial-heading"><span class="tutorial-mark" aria-hidden="true">✳</span><h2 id="tutorialTitle"></h2></div>
+      <p id="tutorialDescription"></p>
+      <div class="tutorial-progress"><div id="tutorialProgressFill"></div></div>
+      <p class="tutorial-step-count" id="tutorialStepCount"></p>
+      <div class="tutorial-actions">
+        <button class="tutorial-skip" id="tutorialSkip" type="button">Skip tutorial</button>
+        <button class="tutorial-back" id="tutorialBack" type="button">Back</button>
+        <button class="tutorial-next" id="tutorialNext" type="button">Next</button>
+      </div>
+  </section>
 </body>
 </html>
