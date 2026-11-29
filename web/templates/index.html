@@ -19,7 +19,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">A little order<br>for <em>every image.</em></h1>
-          <p>Drop in a folder of photos and let AI make sense of the mix. Your originals stay right where they are.</p>
+          <p>Drop in a folder of photos and let us make sense of the mix.</p>
         </div>
         <div class="hero-side" aria-hidden="true">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -48,7 +48,7 @@
           <input class="visually-hidden" id="folderInput" type="file" webkitdirectory directory multiple accept="image/jpeg,image/png">
           <input class="visually-hidden" id="filesInput" type="file" multiple accept="image/jpeg,image/png">
 
-          <div class="selection-line"><span id="selectionLabel">No images selected</span><button id="clearButton" type="button" hidden>Clear</button></div>
+          <div class="selection-line" id="selectionLine" hidden><span id="selectionLabel"></span><button id="clearButton" type="button">Clear</button></div>
 
           <div class="field-block">
             <div class="field-heading"><label for="categoriesInput">Custom categories</label><span>OPTIONAL</span></div>
@@ -60,7 +60,6 @@
             <span class="sort-icon">✳</span><span id="sortButtonText">Sort my images</span>
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="privacy-note"><span aria-hidden="true">◇</span> Images stay on this computer. Originals are never moved.</p>
         </aside>
 
         <section class="gallery-panel" aria-labelledby="gallery-title">

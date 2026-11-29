@@ -4,6 +4,7 @@ const folderButton = document.getElementById('folderButton');
 const filesButton = document.getElementById('filesButton');
 const dropzone = document.getElementById('dropzone');
 const clearButton = document.getElementById('clearButton');
+const selectionLine = document.getElementById('selectionLine');
 const selectionLabel = document.getElementById('selectionLabel');
 const categoriesInput = document.getElementById('categoriesInput');
 const sortButton = document.getElementById('sortButton');
@@ -58,7 +59,7 @@ function selectFiles(files) {
   sortedItems = null;
   activeCategory = 'all';
   selectionLabel.textContent = `${accepted.length} image${accepted.length === 1 ? '' : 's'} selected`;
-  clearButton.hidden = false;
+  selectionLine.hidden = false;
   sortButton.disabled = false;
   resultStrip.hidden = true;
   downloadButton.hidden = true;
@@ -203,8 +204,8 @@ clearButton.addEventListener('click', () => {
   selectedFiles = [];
   sortedItems = null;
   activeCategory = 'all';
-  selectionLabel.textContent = 'No images selected';
-  clearButton.hidden = true;
+  selectionLabel.textContent = '';
+  selectionLine.hidden = true;
   sortButton.disabled = true;
   galleryToolbar.hidden = true;
   downloadButton.hidden = true;
